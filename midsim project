@@ -1,0 +1,60 @@
+#include <iostream>
+#include <fstream>
+#include <vector>
+#include <string>
+using namespace std;
+
+// A simple Student class with ID and name
+class Student {
+public:
+    int id;
+    string name;
+    Student(int id=0, string name="") : id(id), name(name) {}
+};
+
+// Functions to manage in-memory list of students
+void addStudent(vector<Student>& students) {
+    Student s;
+    cout << "Enter student ID: ";
+    cin >> s.id;
+    cout << "Enter student name: ";
+    cin >> s.name;
+    students.push_back(s);
+    // (File saving is done separately)
+    cout << "Student added in memory.\n";
+}
+
+void viewStudents(const vector<Student>& students) {
+    cout << "\nList of Students:\n";
+    for (const auto& s : students) {
+        cout << "ID: " << s.id << ", Name: " << s.name << "\n";
+    }
+    if (students.empty()) {
+        cout << "(no students yet)\n";
+    }
+}
+
+int main() {
+    vector<Student> students;
+    // (We will load existing students from file later)
+
+    char choice;
+    do {
+        cout << "\nMenu:\n";
+        cout << "  1) Add student\n";
+        cout << "  2) View students\n";
+        cout << "  3) Exit\n";gg
+        cout << "Enter choice: ";
+        cin >> choice;
+
+        if (choice == '1') {
+            addStudent(students);
+        } 
+        else if (choice == '2') {
+            viewStudents(students);
+        }
+    } while (choice != '3');
+
+    cout << "Exiting program.\n";
+    return 0;
+}
